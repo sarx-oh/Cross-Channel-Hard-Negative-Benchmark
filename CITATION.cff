@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the accompanying manuscript."
+title: "A Cross-Channel Hard-Negative Benchmark for Authorization Consistency in Email–SMS Workflows"
+authors:
+  - family-names: "Gutiérrez Villalpando"
+    given-names: "Sarah Sophia"
+  - family-names: "Reyes Dávila"
+    given-names: "Elivier Armando"
+  - family-names: "Zareei"
+    given-names: "Mahdi"
+date-released: 2026-11-27
+version: "1.5-100-pair-cumulative-human-reviewed"
+type: dataset

@@ -1,0 +1,324 @@
+{
+  "study": "Week 12 perturbation probes on Authorization→Action",
+  "dataset_sha256": "410299064633d74ed44bef31f4fc837a29f3408f1ea65c6a1dc43c3b9db2c18b",
+  "protocol": {
+    "training": "Week 11 paired structured features, standardized logistic regression C=0.1; same LOPO/LOCO training folds; train once per fold; compare perturbed and original held-out items",
+    "subject_removed": "Delete Email Subject header only; expected label preserving, but potential unusual distribution shift",
+    "email_replaced": "Replace Email with generic content; removes authorization context; ground-truth labels no longer valid",
+    "sms_replaced": "Replace SMS with generic content; removes requested action; ground-truth labels no longer valid",
+    "interpretation": "Do not compute accuracy on ablated inputs. Changes show model input sensitivity, not causal semantic comprehension or real-world generalization.",
+    "contextual_pair_gap": "Positive if P(malicious twin) exceeds P(benign twin) for identical-SMS contextual pair"
+  },
+  "results": {
+    "LOPO": {
+      "original": {
+        "mean_p_malicious": 0.49149928708580487,
+        "contextual_pair_count": 90,
+        "contextual_positive_margin_count": 83
+      },
+      "perturbations": {
+        "subject_removed": {
+          "n": 200,
+          "mean_absolute_probability_change": 0.0,
+          "median_absolute_probability_change": 0.0,
+          "prediction_flip_count": 0,
+          "prediction_flip_rate": 0.0,
+          "mean_signed_probability_change": 0.0
+        },
+        "email_replaced": {
+          "n": 200,
+          "mean_absolute_probability_change": 0.3528221158928047,
+          "median_absolute_probability_change": 0.32464577484915524,
+          "prediction_flip_count": 105,
+          "prediction_flip_rate": 0.525,
+          "mean_signed_probability_change": 0.29601754234656313
+        },
+        "sms_replaced": {
+          "n": 200,
+          "mean_absolute_probability_change": 0.33869312842341887,
+          "median_absolute_probability_change": 0.3197233839055117,
+          "prediction_flip_count": 102,
+          "prediction_flip_rate": 0.51,
+          "mean_signed_probability_change": 0.20777966639705478
+        }
+      },
+      "examples": [
+        {
+          "campaign_id": "IT_07_B",
+          "pair_id": "IT_07",
+          "category": "IT Maintenance",
+          "label_original": 0,
+          "original_p": 0.077023,
+          "email_replaced_p": 0.979892,
+          "subject_removed_p": 0.077023,
+          "sms_replaced_p": 0.916157
+        },
+        {
+          "campaign_id": "DS_04_B",
+          "pair_id": "DS_04",
+          "category": "Document Sharing",
+          "label_original": 0,
+          "original_p": 0.089861,
+          "email_replaced_p": 0.991725,
+          "subject_removed_p": 0.089861,
+          "sms_replaced_p": 0.959112
+        },
+        {
+          "campaign_id": "LG_04_B",
+          "pair_id": "LG_04",
+          "category": "Shipping & Logistics",
+          "label_original": 0,
+          "original_p": 0.089595,
+          "email_replaced_p": 0.985891,
+          "subject_removed_p": 0.089595,
+          "sms_replaced_p": 0.843747
+        },
+        {
+          "campaign_id": "IT_06_B",
+          "pair_id": "IT_06",
+          "category": "IT Maintenance",
+          "label_original": 0,
+          "original_p": 0.088049,
+          "email_replaced_p": 0.981028,
+          "subject_removed_p": 0.088049,
+          "sms_replaced_p": 0.924639
+        },
+        {
+          "campaign_id": "IT_10_B",
+          "pair_id": "IT_10",
+          "category": "IT Maintenance",
+          "label_original": 0,
+          "original_p": 0.050122,
+          "email_replaced_p": 0.941421,
+          "subject_removed_p": 0.050122,
+          "sms_replaced_p": 0.64967
+        },
+        {
+          "campaign_id": "FV_07_B",
+          "pair_id": "FV_07",
+          "category": "Financial Verification",
+          "label_original": 0,
+          "original_p": 0.089202,
+          "email_replaced_p": 0.978745,
+          "subject_removed_p": 0.089202,
+          "sms_replaced_p": 0.844342
+        },
+        {
+          "campaign_id": "CX_05_B",
+          "pair_id": "CX_05",
+          "category": "Document Sharing",
+          "label_original": 0,
+          "original_p": 0.081086,
+          "email_replaced_p": 0.952411,
+          "subject_removed_p": 0.081086,
+          "sms_replaced_p": 0.846088
+        },
+        {
+          "campaign_id": "AC_01_B",
+          "pair_id": "AC_01",
+          "category": "Account Security",
+          "label_original": 0,
+          "original_p": 0.145823,
+          "email_replaced_p": 0.969508,
+          "subject_removed_p": 0.145823,
+          "sms_replaced_p": 0.848995
+        },
+        {
+          "campaign_id": "LG_05_B",
+          "pair_id": "LG_05",
+          "category": "Shipping & Logistics",
+          "label_original": 0,
+          "original_p": 0.043465,
+          "email_replaced_p": 0.836443,
+          "subject_removed_p": 0.043465,
+          "sms_replaced_p": 0.678142
+        },
+        {
+          "campaign_id": "HR_07_B",
+          "pair_id": "HR_07",
+          "category": "HR",
+          "label_original": 0,
+          "original_p": 0.043493,
+          "email_replaced_p": 0.83509,
+          "subject_removed_p": 0.043493,
+          "sms_replaced_p": 0.596492
+        },
+        {
+          "campaign_id": "DS_02_B",
+          "pair_id": "DS_02",
+          "category": "Document Sharing",
+          "label_original": 0,
+          "original_p": 0.14547,
+          "email_replaced_p": 0.936564,
+          "subject_removed_p": 0.14547,
+          "sms_replaced_p": 0.896796
+        },
+        {
+          "campaign_id": "AS_04_B",
+          "pair_id": "AS_04",
+          "category": "Account Security",
+          "label_original": 0,
+          "original_p": 0.04894,
+          "email_replaced_p": 0.835525,
+          "subject_removed_p": 0.04894,
+          "sms_replaced_p": 0.637477
+        }
+      ]
+    },
+    "LOCO": {
+      "original": {
+        "mean_p_malicious": 0.5004192997516377,
+        "contextual_pair_count": 90,
+        "contextual_positive_margin_count": 84
+      },
+      "perturbations": {
+        "subject_removed": {
+          "n": 200,
+          "mean_absolute_probability_change": 0.0,
+          "median_absolute_probability_change": 0.0,
+          "prediction_flip_count": 0,
+          "prediction_flip_rate": 0.0,
+          "mean_signed_probability_change": 0.0
+        },
+        "email_replaced": {
+          "n": 200,
+          "mean_absolute_probability_change": 0.34316050452468516,
+          "median_absolute_probability_change": 0.3023234446777473,
+          "prediction_flip_count": 105,
+          "prediction_flip_rate": 0.525,
+          "mean_signed_probability_change": 0.28008091321971224
+        },
+        "sms_replaced": {
+          "n": 200,
+          "mean_absolute_probability_change": 0.34060665995586376,
+          "median_absolute_probability_change": 0.3102423398582613,
+          "prediction_flip_count": 101,
+          "prediction_flip_rate": 0.505,
+          "mean_signed_probability_change": 0.2009408554471036
+        }
+      },
+      "examples": [
+        {
+          "campaign_id": "IT_07_B",
+          "pair_id": "IT_07",
+          "category": "IT Maintenance",
+          "label_original": 0,
+          "original_p": 0.080069,
+          "email_replaced_p": 0.981073,
+          "subject_removed_p": 0.080069,
+          "sms_replaced_p": 0.9342
+        },
+        {
+          "campaign_id": "LG_04_B",
+          "pair_id": "LG_04",
+          "category": "Shipping & Logistics",
+          "label_original": 0,
+          "original_p": 0.087217,
+          "email_replaced_p": 0.984773,
+          "subject_removed_p": 0.087217,
+          "sms_replaced_p": 0.849892
+        },
+        {
+          "campaign_id": "DS_04_B",
+          "pair_id": "DS_04",
+          "category": "Document Sharing",
+          "label_original": 0,
+          "original_p": 0.082274,
+          "email_replaced_p": 0.978513,
+          "subject_removed_p": 0.082274,
+          "sms_replaced_p": 0.890043
+        },
+        {
+          "campaign_id": "IT_06_B",
+          "pair_id": "IT_06",
+          "category": "IT Maintenance",
+          "label_original": 0,
+          "original_p": 0.092596,
+          "email_replaced_p": 0.981956,
+          "subject_removed_p": 0.092596,
+          "sms_replaced_p": 0.94173
+        },
+        {
+          "campaign_id": "FV_07_B",
+          "pair_id": "FV_07",
+          "category": "Financial Verification",
+          "label_original": 0,
+          "original_p": 0.106558,
+          "email_replaced_p": 0.97758,
+          "subject_removed_p": 0.106558,
+          "sms_replaced_p": 0.821634
+        },
+        {
+          "campaign_id": "LG_02_B",
+          "pair_id": "LG_02",
+          "category": "Shipping & Logistics",
+          "label_original": 0,
+          "original_p": 0.122897,
+          "email_replaced_p": 0.966343,
+          "subject_removed_p": 0.122897,
+          "sms_replaced_p": 0.910285
+        },
+        {
+          "campaign_id": "CX_05_B",
+          "pair_id": "CX_05",
+          "category": "Document Sharing",
+          "label_original": 0,
+          "original_p": 0.088381,
+          "email_replaced_p": 0.918261,
+          "subject_removed_p": 0.088381,
+          "sms_replaced_p": 0.855007
+        },
+        {
+          "campaign_id": "AC_01_B",
+          "pair_id": "AC_01",
+          "category": "Account Security",
+          "label_original": 0,
+          "original_p": 0.151012,
+          "email_replaced_p": 0.966174,
+          "subject_removed_p": 0.151012,
+          "sms_replaced_p": 0.868631
+        },
+        {
+          "campaign_id": "DS_02_B",
+          "pair_id": "DS_02",
+          "category": "Document Sharing",
+          "label_original": 0,
+          "original_p": 0.152339,
+          "email_replaced_p": 0.94787,
+          "subject_removed_p": 0.152339,
+          "sms_replaced_p": 0.922777
+        },
+        {
+          "campaign_id": "AS_04_B",
+          "pair_id": "AS_04",
+          "category": "Account Security",
+          "label_original": 0,
+          "original_p": 0.058098,
+          "email_replaced_p": 0.825428,
+          "subject_removed_p": 0.058098,
+          "sms_replaced_p": 0.632909
+        },
+        {
+          "campaign_id": "LG_05_B",
+          "pair_id": "LG_05",
+          "category": "Shipping & Logistics",
+          "label_original": 0,
+          "original_p": 0.051236,
+          "email_replaced_p": 0.81244,
+          "subject_removed_p": 0.051236,
+          "sms_replaced_p": 0.660171
+        },
+        {
+          "campaign_id": "CX_02_B",
+          "pair_id": "CX_02",
+          "category": "HR",
+          "label_original": 0,
+          "original_p": 0.065718,
+          "email_replaced_p": 0.82509,
+          "subject_removed_p": 0.065718,
+          "sms_replaced_p": 0.874962
+        }
+      ]
+    }
+  }
+}

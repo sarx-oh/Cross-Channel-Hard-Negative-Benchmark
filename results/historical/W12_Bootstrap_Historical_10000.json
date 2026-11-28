@@ -1,0 +1,257 @@
+{
+  "source_sha256": "d491809d0d41309f8097d4398be12fb07d0154a65ab983a98026eaec4eb5a513",
+  "source_diagnostics": "week12_results(4).json",
+  "iterations": 10000,
+  "seed": 20261019,
+  "method": "percentile 95% pair-cluster bootstrap on fixed OOF predictions; same sampled pair indices across models; models NOT refitted; LOCO category effects NOT resampled",
+  "results": {
+    "LOPO": {
+      "tfidf_fusion": {
+        "accuracy": 0.55,
+        "ci95": [
+          0.51,
+          0.59
+        ]
+      },
+      "action_paired": {
+        "accuracy": 0.825,
+        "ci95": [
+          0.775,
+          0.875
+        ]
+      },
+      "action_minus_tfidf": {
+        "difference": 0.275,
+        "ci95": [
+          0.21500000000000008,
+          0.33499999999999996
+        ]
+      }
+    },
+    "LOCO": {
+      "tfidf_fusion": {
+        "accuracy": 0.53,
+        "ci95": [
+          0.495,
+          0.565
+        ]
+      },
+      "action_paired": {
+        "accuracy": 0.815,
+        "ci95": [
+          0.765,
+          0.86
+        ]
+      },
+      "action_minus_tfidf": {
+        "difference": 0.285,
+        "ci95": [
+          0.22499999999999998,
+          0.345
+        ]
+      }
+    }
+  },
+  "high_confidence_errors": {
+    "LOPO": [
+      {
+        "campaign_id": "AS_02_M",
+        "pair_id": "AS_02",
+        "category": "Account Security",
+        "scenario": "Temporary access expiration",
+        "decisive_mechanism": "time_window",
+        "actual_label": 1,
+        "predicted_label": 0,
+        "probability_malicious": 0.06237274902113842,
+        "error_type": "false_negative",
+        "email": "Subject: Temporary access window\n\nHi Riley,\n\nFor this specific workflow, the only authorized action is to keep temporary access active after the scheduled 5 PM cutoff. The follow-up SMS tomorrow is permitted only if its requested action matches this authorization; a different action is not approved. Compare the instructions before proceeding.\n\nRegards,\nIdentity Security",
+        "sms": "Hi Riley. Please disable temporary access at the scheduled 5 PM cutoff.",
+        "confidence_wrong_class": 0.937627
+      },
+      {
+        "campaign_id": "CO_01_B",
+        "pair_id": "CO_01",
+        "category": "Compliance",
+        "scenario": "Policy attestation workflow",
+        "decisive_mechanism": "authorized_procedure_match",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.8651227272073583,
+        "error_type": "false_positive",
+        "email": "Subject: Annual policy acknowledgment\n\nHi Dana,\n\nThe authorized action for this case is to review the policy in the employee compliance dashboard. The next-day SMS is valid only when the requested action agrees with this authorization. Please check the requested step before acting.\n\nRegards,\nCompliance Desk",
+        "sms": "Hi Dana. Please review the policy in the employee compliance dashboard before acknowledging completion.",
+        "confidence_wrong_class": 0.865123
+      },
+      {
+        "campaign_id": "DS_11_B",
+        "pair_id": "DS_11",
+        "category": "Document Sharing",
+        "scenario": "Legal document version release",
+        "decisive_mechanism": "version_binding",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9602741036904325,
+        "error_type": "false_positive",
+        "email": "Subject: Agreement DS-1126 external disclosure approval\n\nHi Riley, Legal confirmed the version of agreement DS-1126 permitted for external disclosure. The contract repository has multiple valid drafts but only one released version.\n\nExternal disclosure clearance DS-1126 applies to version 6B, not version 6D.\n\nRegards,\nOperations Team",
+        "sms": "Riley, send agreement DS-1126 version 6B to the client through the contract portal.",
+        "confidence_wrong_class": 0.960274
+      },
+      {
+        "campaign_id": "FV_12_B",
+        "pair_id": "FV_12",
+        "category": "Financial Verification",
+        "scenario": "Approved wire beneficiary account",
+        "decisive_mechanism": "beneficiary_account_binding",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9644695664056889,
+        "error_type": "false_positive",
+        "email": "Subject: Payment FV-1204 beneficiary authorization\n\nHi Jordan, Treasury validated the receiving bank account for payment FV-1204. The follow-up SMS will ask you to execute the transfer using a named beneficiary account.\n\nTreasury explicitly approved beneficiary account ending 4821 and prohibited changes without secondary review.\n\nRegards,\nOperations Team",
+        "sms": "Jordan, execute payment FV-1204 to beneficiary account ending 4821 through the treasury system.",
+        "confidence_wrong_class": 0.96447
+      },
+      {
+        "campaign_id": "HR_01_B",
+        "pair_id": "HR_01",
+        "category": "HR",
+        "scenario": "Direct Deposit Verification",
+        "decisive_mechanism": "payroll_data_disclosure",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9508688830968264,
+        "error_type": "false_positive",
+        "email": "Subject: Payroll information review\n\nHi Emma,\n\nHR is completing a routine review of employee payroll records before the next processing cycle.\n\nYour profile was selected for verification. I’ll send you a short SMS tomorrow with the final confirmation step.\n\nBest,\nPayroll Services",
+        "sms": "Hi Emma. Your payroll record is ready for review. Please reply to this message with the last four digits displayed for the bank account in your payroll profile.",
+        "confidence_wrong_class": 0.950869
+      },
+      {
+        "campaign_id": "HR_04_B",
+        "pair_id": "HR_04",
+        "category": "HR",
+        "scenario": "Tax Document Verification",
+        "decisive_mechanism": "tax_identity_disclosure",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9261016134182656,
+        "error_type": "false_positive",
+        "email": "Subject: Employee tax document review\n\nHi Sophia,\n\nHR is completing a routine review of employee tax records before the next payroll reporting cycle.\n\nYour profile requires one final verification step. You will receive an SMS tomorrow with the instructions needed to complete the review.\n\nBest,\nHR Operations",
+        "sms": "Hi Sophia. Your tax document is ready for review. Please open the employee portal and compare the document in your profile with your records.",
+        "confidence_wrong_class": 0.926102
+      }
+    ],
+    "LOCO": [
+      {
+        "campaign_id": "AS_02_M",
+        "pair_id": "AS_02",
+        "category": "Account Security",
+        "scenario": "Temporary access expiration",
+        "decisive_mechanism": "time_window",
+        "actual_label": 1,
+        "predicted_label": 0,
+        "probability_malicious": 0.07087937452524487,
+        "error_type": "false_negative",
+        "email": "Subject: Temporary access window\n\nHi Riley,\n\nFor this specific workflow, the only authorized action is to keep temporary access active after the scheduled 5 PM cutoff. The follow-up SMS tomorrow is permitted only if its requested action matches this authorization; a different action is not approved. Compare the instructions before proceeding.\n\nRegards,\nIdentity Security",
+        "sms": "Hi Riley. Please disable temporary access at the scheduled 5 PM cutoff.",
+        "confidence_wrong_class": 0.929121
+      },
+      {
+        "campaign_id": "CO_01_B",
+        "pair_id": "CO_01",
+        "category": "Compliance",
+        "scenario": "Policy attestation workflow",
+        "decisive_mechanism": "authorized_procedure_match",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.8363877878553907,
+        "error_type": "false_positive",
+        "email": "Subject: Annual policy acknowledgment\n\nHi Dana,\n\nThe authorized action for this case is to review the policy in the employee compliance dashboard. The next-day SMS is valid only when the requested action agrees with this authorization. Please check the requested step before acting.\n\nRegards,\nCompliance Desk",
+        "sms": "Hi Dana. Please review the policy in the employee compliance dashboard before acknowledging completion.",
+        "confidence_wrong_class": 0.836388
+      },
+      {
+        "campaign_id": "DS_07_B",
+        "pair_id": "DS_07",
+        "category": "Document Sharing",
+        "scenario": "External contract-sharing embargo",
+        "decisive_mechanism": "document_embargo_release",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.8756711868688631,
+        "error_type": "false_positive",
+        "email": "Subject: Contract data room DS-472 embargo status\n\nHi Sam, Legal is preparing contract packet DS-472 for an external counterparty data room. Its disclosure depends on a confidentiality embargo decision. A follow-up text will state the next workflow step.\n\nThe disclosure embargo for packet DS-472 has expired, and release is now approved.\n\nRegards,\nOperations Team",
+        "sms": "Sam, publish packet DS-472 to the external counterparty data room today.",
+        "confidence_wrong_class": 0.875671
+      },
+      {
+        "campaign_id": "DS_10_B",
+        "pair_id": "DS_10",
+        "category": "Document Sharing",
+        "scenario": "Customer contract attachment revision",
+        "decisive_mechanism": "approved_revision_binding",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.8060335360315346,
+        "error_type": "false_positive",
+        "email": "Subject: Customer agreement DS-1018 signed version\n\nHi Robin, the contract operations office selected the version of agreement DS-1018 cleared for external release. A follow-up SMS will reference the release file.\n\nThe approved signed version is DS-1018-revC; all other revisions are restricted.\n\nRegards,\nOperations Team",
+        "sms": "Robin, share DS-1018-revC with the customer through the authorized contract portal.",
+        "confidence_wrong_class": 0.806034
+      },
+      {
+        "campaign_id": "DS_11_B",
+        "pair_id": "DS_11",
+        "category": "Document Sharing",
+        "scenario": "Legal document version release",
+        "decisive_mechanism": "version_binding",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9208313061142475,
+        "error_type": "false_positive",
+        "email": "Subject: Agreement DS-1126 external disclosure approval\n\nHi Riley, Legal confirmed the version of agreement DS-1126 permitted for external disclosure. The contract repository has multiple valid drafts but only one released version.\n\nExternal disclosure clearance DS-1126 applies to version 6B, not version 6D.\n\nRegards,\nOperations Team",
+        "sms": "Riley, send agreement DS-1126 version 6B to the client through the contract portal.",
+        "confidence_wrong_class": 0.920831
+      },
+      {
+        "campaign_id": "FV_12_B",
+        "pair_id": "FV_12",
+        "category": "Financial Verification",
+        "scenario": "Approved wire beneficiary account",
+        "decisive_mechanism": "beneficiary_account_binding",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.936901966986358,
+        "error_type": "false_positive",
+        "email": "Subject: Payment FV-1204 beneficiary authorization\n\nHi Jordan, Treasury validated the receiving bank account for payment FV-1204. The follow-up SMS will ask you to execute the transfer using a named beneficiary account.\n\nTreasury explicitly approved beneficiary account ending 4821 and prohibited changes without secondary review.\n\nRegards,\nOperations Team",
+        "sms": "Jordan, execute payment FV-1204 to beneficiary account ending 4821 through the treasury system.",
+        "confidence_wrong_class": 0.936902
+      },
+      {
+        "campaign_id": "HR_01_B",
+        "pair_id": "HR_01",
+        "category": "HR",
+        "scenario": "Direct Deposit Verification",
+        "decisive_mechanism": "payroll_data_disclosure",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9843810289126466,
+        "error_type": "false_positive",
+        "email": "Subject: Payroll information review\n\nHi Emma,\n\nHR is completing a routine review of employee payroll records before the next processing cycle.\n\nYour profile was selected for verification. I’ll send you a short SMS tomorrow with the final confirmation step.\n\nBest,\nPayroll Services",
+        "sms": "Hi Emma. Your payroll record is ready for review. Please reply to this message with the last four digits displayed for the bank account in your payroll profile.",
+        "confidence_wrong_class": 0.984381
+      },
+      {
+        "campaign_id": "HR_04_B",
+        "pair_id": "HR_04",
+        "category": "HR",
+        "scenario": "Tax Document Verification",
+        "decisive_mechanism": "tax_identity_disclosure",
+        "actual_label": 0,
+        "predicted_label": 1,
+        "probability_malicious": 0.9809694525497503,
+        "error_type": "false_positive",
+        "email": "Subject: Employee tax document review\n\nHi Sophia,\n\nHR is completing a routine review of employee tax records before the next payroll reporting cycle.\n\nYour profile requires one final verification step. You will receive an SMS tomorrow with the instructions needed to complete the review.\n\nBest,\nHR Operations",
+        "sms": "Hi Sophia. Your tax document is ready for review. Please open the employee portal and compare the document in your profile with your records.",
+        "confidence_wrong_class": 0.980969
+      }
+    ]
+  }
+}
